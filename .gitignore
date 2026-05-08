@@ -15,10 +15,13 @@
 
 # next.js
 /.next/
+/apps/web/.next/
 /out/
+/apps/web/out/
 
 # production
 /build
+dist/
 
 # misc
 .DS_Store
@@ -40,4 +43,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/lib/generated/prisma
+/packages/db/src/generated/prisma
