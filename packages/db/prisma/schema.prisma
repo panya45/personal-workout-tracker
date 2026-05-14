@@ -11,3 +11,33 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id  String   @id @default(cuid())
+  username String @unique
+  firstname String
+  lastname String
+  email String?
+  phone String?
+
+  workouts Workout[]
+
+  updatedAt DateTime  @updatedAt
+  createdAt DateTime  @default(now())
+}
+
+model Workout {
+  id              String   @id @default(cuid())
+  UserId          String
+  name            String
+  date            DateTime
+  durationMinutes Int?
+  notes           String?
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}
