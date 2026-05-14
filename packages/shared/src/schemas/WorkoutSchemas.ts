@@ -11,6 +11,7 @@ export const workoutSchema = z.object({
 });
 
 export const createWorkoutSchema = z.object({
+  userId: z.string().min(1),
   name: z.string().min(1),
   date: z.string().datetime(),
   durationMinutes: z.number().int().positive().optional(),

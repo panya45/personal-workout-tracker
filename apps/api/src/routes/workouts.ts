@@ -49,6 +49,28 @@ workoutRouter.get("/:id", async (request, response, next) => {
   }
 });
 
+workoutRouter.get("/user/:userId", async (request, response, next) => {
+  try {
+    const { userId } = request.params;
+    
+    const workouts = await prisma.workout.findMany({
+      where: {
+        userId,
+      },
+      orderBy: {
+        date: "desc",
+      },
+    });
+
+    response.json({
+      ok: true,
+      workouts,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 workoutRouter.post("/", async (request, response, next) => {
   try {
     const input = createWorkoutSchema.parse(request.body);
@@ -56,6 +78,7 @@ workoutRouter.post("/", async (request, response, next) => {
     const workout = await prisma.workout.create({
       data: {
         name: input.name,
+        userId: input.userId,
         date: new Date(input.date),
         durationMinutes: input.durationMinutes,
         notes: input.notes,

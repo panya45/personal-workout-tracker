@@ -7,6 +7,7 @@ import morgan from "morgan";
 import { env } from "./lib/env.js";
 import { healthRouter } from "./routes/health.js";
 import { workoutRouter } from "./routes/workouts.js";
+import { userRouter } from "./routes/users.js";
 
 export const app = express();
 
@@ -24,6 +25,8 @@ app.use(cookieParser());
 app.use("/health", healthRouter);
 
 app.use("/workouts", workoutRouter);
+
+app.use("/users", userRouter);
 
 app.use((_request, response) => {
   response.status(404).json({

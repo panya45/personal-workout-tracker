@@ -28,7 +28,7 @@ model User {
 
 model Workout {
   id              String   @id @default(cuid())
-  UserId          String
+  userId          String
   name            String
   date            DateTime
   durationMinutes Int?
@@ -41,3 +41,4 @@ model Workout {
 
   @@index([userId])
 }
+
