@@ -13,3 +13,9 @@ Express API server for FitTrack.
 - `GET /health`
 - `GET /health/db`
 - `GET /health/redis`
+
+## Workout Endpoints
+
+- `POST /workouts`
+- `GET /workouts`
+- `GET /workouts/:id`
